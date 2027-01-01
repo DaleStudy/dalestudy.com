@@ -27,19 +27,13 @@ jobs:
 
       - uses: oven-sh/setup-bun@v2
 
-      # cf는 Node.js로 실행한다. bunx는 cf의 node shebang을 따른다
-      - uses: actions/setup-node@v7
-        with:
-          node-version: lts/*
-
       - run: bun install --frozen-lockfile
 
-      # 운영 배포처럼 build 스크립트로 빌드한다. 이 값이 있으면 Vite 플러그인이 미리보기용 Build Output을 만든다
+      # Vite 플러그인이 미리보기용 Build Output을 만든다
       - run: bun run build
         env:
           CLOUDFLARE_PREVIEW_BUILD: "true"
 
-      # 결과 JSON의 preview_urls에 미리보기 주소가 있다
       - name: Deploy preview
         id: preview
         run: |
