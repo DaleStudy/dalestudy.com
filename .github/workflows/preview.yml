@@ -36,11 +36,16 @@ jobs:
 
       - run: bun install --frozen-lockfile
 
-      # cf previews deploy가 미리보기용으로 빌드하고, 결과 JSON의 preview_urls에 주소를 준다
+      # 운영 배포처럼 build 스크립트로 빌드한다. 이 값이 있으면 Vite 플러그인이 미리보기용 Build Output을 만든다
+      - run: bun run build
+        env:
+          CLOUDFLARE_PREVIEW_BUILD: "true"
+
+      # 결과 JSON의 preview_urls에 미리보기 주소가 있다
       - name: Deploy preview
         id: preview
         run: |
-          bunx cf previews deploy --preview-name "pr-$PR_NUMBER" > "$RUNNER_TEMP/preview.json"
+          bunx cf previews deploy --prebuilt --preview-name "pr-$PR_NUMBER" > "$RUNNER_TEMP/preview.json"
           echo "preview-url=$(jq -r '.preview_urls[0]' "$RUNNER_TEMP/preview.json")" >> "$GITHUB_OUTPUT"
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
