@@ -9,11 +9,15 @@ import { SITE_URL } from "../src/seo";
  * `bun run build` 가 만든 정적 HTML을 검사한다. 이 사이트는 SEO를 위해 모든 페이지를
  * 빌드 타임에 prerender하므로, 산출물이 곧 검색 엔진과 사용자가 받는 화면이다.
  */
-const CLIENT_DIR = path.resolve(import.meta.dirname, "../dist/client");
+// Cloudflare Vite 플러그인 2.0은 Build Output 형식으로 빌드한다. 정적 에셋은 기본 Worker의 assets에 있다
+const CLIENT_DIR = path.resolve(
+  import.meta.dirname,
+  "../.cloudflare/output/v1/workers/default/assets",
+);
 const ROUTES_DIR = path.resolve(import.meta.dirname, "../src/routes");
 
 if (!existsSync(CLIENT_DIR)) {
-  throw new Error("dist/client 가 없습니다. `bun run build` 를 먼저 실행해 주세요.");
+  throw new Error("빌드 산출물이 없습니다. `bun run build` 를 먼저 실행해 주세요.");
 }
 
 /**

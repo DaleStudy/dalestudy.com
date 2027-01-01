@@ -19,7 +19,7 @@ bunx vp check        # 포맷·린트 검사 (--fix로 자동 수정)
 
 툴체인은 [Vite+](https://viteplus.dev)를 사용한다. 생성 파일 `src/routeTree.gen.ts`는 포맷 대상에서 제외되어 있다(.prettierignore).
 
-배포는 main push 시 GitHub Actions(`.github/workflows/deploy.yml`)가 수행하고, PR과 main push의 검증은 `ci.yml`이 맡는다. PR 미리보기는 `preview.yml`이 조직 공유 워크플로우로 띄운다. Cloudflare 규칙은 [`cloudflare` 스킬](https://github.com/DaleStudy/skills/tree/main/skills/cloudflare)을 따른다.
+배포는 main push 시 GitHub Actions(`.github/workflows/deploy.yml`)가 수행하고, PR과 main push의 검증은 `ci.yml`이 맡는다. PR 미리보기는 `preview.yml`이 `cf previews deploy`로 띄운다. Cloudflare 설정은 `cloudflare.config.ts`에 있고, 명령은 `bunx cf`로 실행한다(Node.js로 실행된다). Cloudflare 규칙은 [`cloudflare` 스킬](https://github.com/DaleStudy/skills/tree/main/skills/cloudflare)을 따른다.
 
 ## 아키텍처
 
@@ -46,7 +46,7 @@ bunx vp check        # 포맷·린트 검사 (--fix로 자동 수정)
 
 이 저장소는 로직이 거의 없고 대부분 마크업과 스타일이다. 그래서 컴포넌트 렌더 테스트 대신, 타입 검사와 빌드는 통과하는데 이 저장소의 원칙이 깨진 경우를 잡아내는 검사만 둔다. 테스트는 `tests/`에 있고 설정은 `vite.config.ts`의 `test` 블록이다.
 
-- **`tests/prerender.test.ts`**: `dist/client` 산출물을 읽는다. 모든 라우트가 두 언어로 prerender됐는지(링크가 없어 crawl에서 빠진 페이지 포함), 페이지마다 `html lang`, title, description, canonical, hreflang이 맞는지, 앵커 링크가 실제로 있는 `id`를 가리키는지 확인한다
+- **`tests/prerender.test.ts`**: 빌드 산출물(`.cloudflare/output/v1/workers/default/assets`)을 읽는다. 모든 라우트가 두 언어로 prerender됐는지(링크가 없어 crawl에서 빠진 페이지 포함), 페이지마다 `html lang`, title, description, canonical, hreflang이 맞는지, 앵커 링크가 실제로 있는 `id`를 가리키는지 확인한다
 - **`tests/i18n.test.ts`**: `ko`와 `en`의 배열 길이와 키가 같고 빈 문구가 없는지 확인한다. `Messages` 타입은 키 존재만 강제한다
 
 하지 않기로 한 것: `sitemap.xml`과 `llms.txt`는 `seo-files.ts`가 prerender 결과에서 자동 생성하므로 따로 검사하지 않는다. 시각적 회귀 테스트는 유지 비용이 커서 두지 않고, 커버리지 목표치도 정하지 않는다.
