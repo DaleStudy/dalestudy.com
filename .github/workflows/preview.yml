@@ -20,8 +20,6 @@ jobs:
     environment:
       name: preview
       url: ${{ steps.preview.outputs.preview-url }}
-    env:
-      CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v7
         with:

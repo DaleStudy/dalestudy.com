@@ -17,8 +17,6 @@ jobs:
     environment:
       name: production
       url: https://dalestudy.com
-    env:
-      CF_SEND_TELEMETRY: "false"
     steps:
       - uses: actions/checkout@v7
         with:
