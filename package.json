@@ -28,8 +28,7 @@
     "cf": "^1.4.0",
     "typescript": "^5.9.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.2.5",
-    "vite-plus": "0.2.5",
-    "wrangler": "^4.150.0"
+    "vite-plus": "0.2.5"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@0.2.5"
