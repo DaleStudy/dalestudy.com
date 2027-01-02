@@ -8,7 +8,7 @@
     "preview": "vp preview",
     "typecheck": "tsc -b",
     "test": "vp test",
-    "deploy": "wrangler deploy"
+    "deploy": "cf deploy"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.2.8",
@@ -20,11 +20,12 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "^1.63.2",
+    "@cloudflare/vite-plugin": "^2.0.0",
     "@types/node": "^24.19.2",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^6.0.3",
+    "cf": "^1.4.0",
     "typescript": "^5.9.0",
     "vite": "npm:@voidzero-dev/vite-plus-core@0.2.5",
     "vite-plus": "0.2.5",

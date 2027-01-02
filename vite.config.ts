@@ -15,7 +15,7 @@ export default defineConfig(({ mode }) => ({
     ],
   },
   test: {
-    // prerender 검사는 빌드 산출물(dist/client)을 읽으므로 `bun run build` 뒤에 실행한다
+    // prerender 검사는 빌드 산출물(.cloudflare/output)을 읽으므로 `bun run build` 뒤에 실행한다
     include: ["tests/**/*.test.ts"],
   },
   // 테스트는 빌드 산출물과 순수 데이터만 읽는다. Cloudflare 플러그인은 Vitest 환경과 충돌하므로 뺀다.

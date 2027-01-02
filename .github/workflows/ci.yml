@@ -27,5 +27,8 @@ jobs:
 
       - run: bun run build
 
+      # 미리보기는 route 없이 빌드하므로 운영 설정은 여기서 병합 전에 검증한다
+      - run: bunx cf deploy --prebuilt --dry-run
+
       # prerender 검사가 build 산출물을 읽으므로 build 뒤에 실행한다
       - run: bun run test
